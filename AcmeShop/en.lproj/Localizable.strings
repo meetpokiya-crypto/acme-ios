@@ -1,0 +1,69 @@
+/* Sign in */
+"login.title" = "Sign in to Acme";
+"login.email" = "Email";
+"login.password" = "Password";
+"login.remember" = "Keep me signed in";
+"login.signIn" = "Sign in";
+"login.demo" = "Demo account: demo@acme.test / Passw0rd!";
+"error.emailRequired" = "Email is required.";
+"error.emailInvalid" = "Enter a valid email address.";
+"error.passwordRequired" = "Password is required.";
+"error.wrongCredentials" = "Wrong email or password.";
+"error.locked" = "Too many attempts. Try again later.";
+
+/* Products */
+"products.title" = "Products";
+"products.welcome" = "Welcome back, %@";
+"products.search" = "Search products";
+"products.addToCart" = "Add to cart";
+"products.outOfStock" = "Out of stock";
+"products.noResults" = "No products match your search.";
+"products.added" = "%@ added to cart.";
+"products.cartSummary" = "Cart (%d)";
+"products.category.all" = "All";
+"products.category.electronics" = "Electronics";
+"products.category.home" = "Home";
+"products.category.books" = "Books";
+"menu.cart" = "Cart";
+"menu.settings" = "Settings";
+
+/* Cart */
+"cart.title" = "Cart";
+"cart.empty" = "Your cart is empty.";
+"cart.increase" = "Increase quantity";
+"cart.decrease" = "Decrease quantity";
+"cart.remove" = "Remove";
+"cart.qtyLimit" = "You can buy at most %d of one product.";
+"cart.coupon" = "Coupon code";
+"cart.apply" = "Apply";
+"cart.couponApplied" = "Coupon %@ applied.";
+"cart.couponInvalid" = "This coupon code is not valid.";
+"cart.subtotal" = "Subtotal";
+"cart.discount" = "Discount";
+"cart.tax" = "Tax";
+"cart.shipping" = "Shipping";
+"cart.shippingFree" = "Free";
+"cart.total" = "Total";
+"cart.checkout" = "Proceed to checkout";
+
+/* Checkout */
+"checkout.title" = "Checkout";
+"checkout.fullName" = "Full name";
+"checkout.address" = "Shipping address";
+"checkout.cardNumber" = "Card number";
+"checkout.placeOrder" = "Place order";
+"error.nameRequired" = "Full name is required.";
+"error.addressRequired" = "Shipping address is required.";
+"error.cardInvalid" = "Enter a valid card number.";
+"error.cardDeclined" = "Your card was declined. Try another card.";
+
+/* Order placed */
+"order.thanks" = "Thank you! Your order is placed.";
+"order.number" = "Order number: %@";
+"order.continue" = "Continue shopping";
+
+/* Settings */
+"settings.title" = "Settings";
+"settings.signedInAs" = "Signed in as %@";
+"settings.darkMode" = "Dark mode";
+"settings.signOut" = "Sign out";
