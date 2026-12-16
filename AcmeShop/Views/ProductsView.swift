@@ -2,12 +2,11 @@ import SwiftUI
 
 struct ProductsView: View {
     @Environment(AppState.self) private var app
-    @State private var query = ""
-    @State private var category = "all"
     @State private var loaded = false
     @State private var addedMessage: String?
 
-    private var products: [Product] { Catalog.search(query, category: category) }
+    // Search and the category picker are gone: the screen always lists every product.
+    private var products: [Product] { Catalog.search("", category: "all") }
 
     var body: some View {
         List {
@@ -15,18 +14,6 @@ struct ProductsView: View {
                 Text(String(format: L("products.welcome"), Session.firstName))
                     .font(.headline)
                     .accessibilityIdentifier("welcomeText")
-
-                TextField(L("products.search"), text: $query)
-                    .textInputAutocapitalization(.never)
-                    .accessibilityIdentifier("searchField")
-
-                Picker("Category", selection: $category) {
-                    ForEach(Catalog.categories, id: \.self) { c in
-                        Text(L("products.category." + c)).tag(c)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("categoryPicker")
 
                 Text(String(format: L("products.cartSummary"), app.cart.itemCount))
                     .foregroundStyle(.secondary)
