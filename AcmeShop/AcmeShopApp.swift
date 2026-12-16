@@ -28,8 +28,7 @@ enum Route: Hashable {
 
 @Observable
 final class AppState {
-    // "Keep me signed in" is gone: every launch starts on the sign-in screen.
-    var signedIn: Bool = false
+    var signedIn: Bool = Session.restore()
     var path: [Route] = []
     var darkMode = false
     let cart = Cart()
