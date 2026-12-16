@@ -7,7 +7,6 @@ final class CheckoutViewController: UIViewController {
     var onPlaced: ((String) -> Void)?
 
     private let fullNameField = UITextField()
-    private let addressField = UITextField()
     private let cardNumberField = UITextField()
     private let totalLabel = UILabel()
     private let errorLabel = UILabel()
@@ -19,12 +18,10 @@ final class CheckoutViewController: UIViewController {
 
         fullNameField.placeholder = L("checkout.fullName")
         fullNameField.accessibilityIdentifier = "fullNameField"
-        addressField.placeholder = L("checkout.address")
-        addressField.accessibilityIdentifier = "addressField"
         cardNumberField.placeholder = L("checkout.cardNumber")
         cardNumberField.keyboardType = .numberPad
         cardNumberField.accessibilityIdentifier = "cardNumberField"
-        for field in [fullNameField, addressField, cardNumberField] {
+        for field in [fullNameField, cardNumberField] {
             field.borderStyle = .roundedRect
         }
 
@@ -43,7 +40,7 @@ final class CheckoutViewController: UIViewController {
         placeOrderButton.accessibilityIdentifier = "placeOrderButton"
         placeOrderButton.addTarget(self, action: #selector(placeOrder), for: .touchUpInside)
 
-        let stack = UIStackView(arrangedSubviews: [fullNameField, addressField, cardNumberField, totalLabel, errorLabel, placeOrderButton])
+        let stack = UIStackView(arrangedSubviews: [fullNameField, cardNumberField, totalLabel, errorLabel, placeOrderButton])
         stack.axis = .vertical
         stack.spacing = 12
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -60,8 +57,6 @@ final class CheckoutViewController: UIViewController {
         let error: String?
         if (fullNameField.text ?? "").trimmingCharacters(in: .whitespaces).isEmpty {
             error = L("error.nameRequired")
-        } else if (addressField.text ?? "").trimmingCharacters(in: .whitespaces).isEmpty {
-            error = L("error.addressRequired")
         } else if !Validators.isCardNumber(card) {
             error = L("error.cardInvalid")
         } else if Validators.declinedCards.contains(card) {

@@ -4,7 +4,6 @@ struct LoginView: View {
     @Environment(AppState.self) private var app
     @State private var email = ""
     @State private var password = ""
-    @State private var remember = false
     @State private var error: String?
 
     var body: some View {
@@ -25,9 +24,6 @@ struct LoginView: View {
                 SecureField(L("login.password"), text: $password)
                     .textFieldStyle(.roundedBorder)
                     .accessibilityIdentifier("passwordField")
-
-                Toggle(L("login.remember"), isOn: $remember)
-                    .accessibilityIdentifier("rememberToggle")
 
                 if let error {
                     Text(error)
@@ -57,7 +53,7 @@ struct LoginView: View {
         } else if password.isEmpty {
             error = L("error.passwordRequired")
         } else {
-            switch Session.signIn(email: email, password: password, remember: remember) {
+            switch Session.signIn(email: email, password: password, remember: false) {
             case .ok:
                 error = nil
                 // Cleared before the screen goes: with a password still in the field iOS offers to save it, and
